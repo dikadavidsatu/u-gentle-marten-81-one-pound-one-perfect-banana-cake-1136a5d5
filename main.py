@@ -8,6 +8,9 @@ No external dependencies, no network, no secrets.
 
 import os
 
+OUT_DIR = "/output"
+OUT_FILE = os.path.join(OUT_DIR, "entry.txt")
+
 RECIPE = (
     "ONE POUND BANANA CAKE\n"
     "Cream 1 lb (454 g) soft butter and 1 lb (454 g) sugar 4 minutes until "
@@ -28,9 +31,18 @@ RECIPE = (
 )
 
 
+def check_recipe() -> None:
+    # The entry must stay a complete one-pound recipe: five 454 g
+    # ingredients, method, variations and tips, in a single text.
+    assert 900 <= len(RECIPE) <= 1000, len(RECIPE)
+    for marker in ("454 g", "Variations:", "Tips:"):
+        assert marker in RECIPE, marker
+
+
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    check_recipe()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(OUT_FILE, "w", encoding="utf-8") as f:
         f.write(RECIPE)
 
 
